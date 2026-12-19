@@ -7,7 +7,7 @@
 <meta name="description" content="Burhan Ali Anwar, Salesforce developer in Lahore. Apex, Lightning Web Components, Flows, Salesforce CPQ, integrations and AI inside Salesforce.">
 <meta property="og:title" content="Burhan Ali Anwar · Salesforce Developer">
 <meta property="og:description" content="Apex, LWC, Flows, CPQ, integrations and AI inside Salesforce. Case studies from legal services, healthcare media and travel.">
-<meta property="og:image" content="https://burhanalianwar.github.io/images/school-manager.jpg">
+<meta property="og:image" content="https://burhanalianwar.github.io/images/burhan.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -30,6 +30,11 @@
   nav.scrolled{background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(12px);border-color:var(--line)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;letter-spacing:-.2px}
+  .nav-photo{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+  .who{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+  .who b{display:block;font-size:17px;margin:0 0 6px;letter-spacing:-.2px}
+  .who .eyebrow{margin:0}
+  .hero-photo{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 12px 28px -12px rgba(0,0,0,.45)}
   .mono-badge{width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.5px}
   .nav-links a{margin-left:26px;text-decoration:none;color:var(--ink-2);font-size:14.5px;font-weight:500;position:relative}
   .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1.5px;width:0;background:var(--ink);transition:width .25s}
@@ -228,6 +233,9 @@
 
   @media (max-width:960px){
     .hero{padding-top:120px}
+    .hero-photo{width:62px;height:62px}
+    .who{gap:12px}
+    .who .eyebrow{font-size:11.5px;padding:5px 10px 5px 8px;white-space:nowrap}
     .hero-inner,.feature,.exp{grid-template-columns:1fr}
     .feature.flip .f-text{order:0}
     .code-card{transform:none}
@@ -244,6 +252,7 @@
     .contact h2{font-size:38px}
     pre.code{font-size:11px;min-height:0}
   }
+  @media (max-width:380px){.who .eyebrow{font-size:10.5px;gap:6px}.hero-photo{width:54px;height:54px}}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal,.msg{opacity:1;transform:none}
@@ -255,7 +264,7 @@
 
 <nav id="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="mono-badge">BA</span>Burhan Ali Anwar</a>
+    <a class="brand" href="#top"><img class="nav-photo" src="images/burhan.jpg" alt="">Burhan Ali Anwar</a>
     <div class="nav-links">
       <a href="#salesforce">Salesforce work</a>
       <a href="#process">How I work</a>
@@ -271,7 +280,7 @@
   <div class="wrap">
     <div class="hero-inner">
       <div>
-        <div class="eyebrow reveal"><span class="pulse"></span>Salesforce Developer · Lahore, Pakistan</div>
+        <div class="who reveal"><img class="hero-photo" src="images/burhan.jpg" alt="Burhan Ali Anwar" width="76" height="76"><div><b>Burhan Ali Anwar</b><div class="eyebrow"><span class="pulse"></span>Salesforce Developer · Lahore, Pakistan</div></div></div>
         <h1 class="reveal d1">I build Salesforce<br>that teams <span class="rotator" id="rot">actually use.</span></h1>
         <p class="lead reveal d2">Apex, Lightning Web Components, Flows and CPQ, plus integrations and AI that work inside the org. I ship production Salesforce for teams in legal services, healthcare media and travel.</p>
         <div class="btns reveal d3">
