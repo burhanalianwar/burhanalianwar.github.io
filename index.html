@@ -4,117 +4,699 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Burhan Ali Anwar · Salesforce Developer</title>
-<meta name="description" content="Burhan Ali Anwar, Salesforce developer in Lahore. Apex, LWC, Flows, CRM and AI integrations.">
+<meta name="description" content="Burhan Ali Anwar, Salesforce developer in Lahore. Apex, Lightning Web Components, Flows, Salesforce CPQ, integrations and AI inside Salesforce.">
+<meta property="og:title" content="Burhan Ali Anwar · Salesforce Developer">
+<meta property="og:description" content="Apex, LWC, Flows, CPQ, integrations and AI inside Salesforce. Case studies from legal services, healthcare media and travel.">
+<meta property="og:image" content="https://burhanalianwar.github.io/images/school-manager.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#111; --muted:#555; --line:#ddd; --bg:#fff; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
-  .wrap { max-width:880px; margin:0 auto; padding:0 24px; }
-  header { padding:72px 0 40px; border-bottom:1px solid var(--line); }
-  h1 { font-size:40px; margin:0 0 4px; letter-spacing:-0.5px; }
-  .role { font-size:20px; color:var(--muted); margin:0 0 20px; }
-  .intro { font-size:17px; max-width:640px; margin:0 0 24px; }
-  .links a { color:var(--ink); margin-right:20px; font-weight:600; text-decoration:none; border-bottom:1px solid var(--ink); }
-  section { padding:48px 0; border-bottom:1px solid var(--line); }
-  h2 { font-size:14px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin:0 0 28px; }
-  .project { margin-bottom:48px; }
-  .project:last-child { margin-bottom:0; }
-  .project img { width:100%; border:1px solid var(--line); border-radius:6px; display:block; margin-bottom:16px; }
-  .project h3 { font-size:22px; margin:0 0 4px; }
-  .tech { color:var(--muted); font-size:14px; margin:0 0 10px; }
-  .project p { margin:0 0 10px; }
-  .project a { color:var(--ink); font-weight:600; }
-  ul.work { padding-left:18px; margin:0; }
-  ul.work li { margin-bottom:8px; }
-  .job { margin-bottom:28px; }
-  .job h3 { font-size:18px; margin:0; }
-  .job .meta { color:var(--muted); font-size:14px; margin:0 0 10px; }
-  .skills p { margin:0 0 8px; }
-  footer { padding:40px 0 64px; color:var(--muted); font-size:14px; }
-  footer a { color:var(--ink); }
-  @media (max-width:600px) { h1 { font-size:32px; } header { padding-top:48px; } }
+  :root{
+    --ink:#0b0b0c; --ink-2:#36363b; --muted:#6b6b73; --line:#e7e7ea; --soft:#f5f5f6; --bg:#fff;
+    --d1:#0b0b0c; --d2:#151518; --d3:#1d1d21; --dl:#2a2a30; --dm:#9d9da6; --dt:#d6d6dc;
+    --ok:#22c55e;
+    --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  img{max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  #progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ink);z-index:30}
+  nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  nav.scrolled{background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(12px);border-color:var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;letter-spacing:-.2px}
+  .mono-badge{width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.5px}
+  .nav-links a{margin-left:26px;text-decoration:none;color:var(--ink-2);font-size:14.5px;font-weight:500;position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1.5px;width:0;background:var(--ink);transition:width .25s}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{border:1px solid var(--ink);border-radius:8px;padding:7px 14px}
+  .nav-links a.nav-cta::after{display:none}
+
+  .hero{position:relative;padding:150px 0 80px;overflow:hidden}
+  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);opacity:.7;pointer-events:none}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;margin-bottom:26px}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  h1{font-size:60px;line-height:1.04;letter-spacing:-2.2px;margin:0 0 22px;font-weight:800}
+  .rotator{display:inline-block;color:var(--muted);min-width:1ch}
+  .rotator::after{content:"";display:inline-block;width:3px;height:.85em;background:var(--ink);margin-left:4px;vertical-align:-4px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .lead{font-size:19px;color:var(--ink-2);max-width:600px;margin:0 0 34px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--ink);transition:transform .2s,box-shadow .2s,background .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(0,0,0,.35)}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--ink)}
+
+  .code-card{background:var(--d1);border-radius:16px;box-shadow:0 30px 60px -25px rgba(0,0,0,.45);overflow:hidden;border:1px solid #222;transform:rotate(1.2deg);transition:transform .5s}
+  .code-card:hover{transform:rotate(0)}
+  .code-top{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid #222}
+  .code-top i{width:11px;height:11px;border-radius:50%;background:#3a3a40}
+  .code-top span{margin-left:10px;font-family:var(--mono);font-size:12px;color:var(--dm)}
+  pre.code{margin:0;padding:18px 20px 22px;font-family:var(--mono);font-size:12.6px;line-height:1.75;color:#e4e4e7;white-space:pre;overflow:hidden;min-height:330px}
+  .k{color:#fff;font-weight:500}.c{color:#6e6e78}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;background:#fff}
+  .stat{padding:28px 0}
+  .stat + .stat{padding-left:28px;border-left:1px solid var(--line)}
+  .stat b{display:block;font-size:36px;letter-spacing:-1.2px;font-weight:800}
+  .stat span{color:var(--muted);font-size:14px}
+
+  .marquee{border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0;background:#fff}
+  .track{display:flex;gap:44px;width:max-content;animation:scroll 40s linear infinite}
+  .track span{font-weight:600;color:var(--muted);font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+  .track span::after{content:"✦";color:#c9c9cf;font-size:11px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{padding:110px 0}
+  .kicker{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--muted);margin:0 0 14px}
+  h2{font-size:44px;letter-spacing:-1.5px;line-height:1.1;margin:0 0 18px;font-weight:800}
+  .intro{color:var(--ink-2);font-size:18px;max-width:720px;margin:0 0 56px}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+  .dark{background:var(--d1);color:#fff;position:relative;overflow:hidden}
+  .dark .kicker{color:var(--dm)}
+  .dark .intro{color:var(--dt)}
+  .glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.07),transparent 65%);top:-250px;right:-200px;pointer-events:none}
+
+  .feature{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:56px 0;border-top:1px solid var(--dl)}
+  .feature.first{border-top:0;padding-top:8px}
+  .feature.flip .f-text{order:2}
+  .industry{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--dm);border:1px solid var(--dl);border-radius:6px;padding:3px 9px;margin-bottom:16px}
+  .feature h3{font-size:30px;letter-spacing:-.8px;line-height:1.2;margin:0 0 18px}
+  .pbr{display:grid;gap:14px;margin:0 0 22px}
+  .pbr div{display:grid;grid-template-columns:82px 1fr;gap:12px;font-size:15.5px;color:var(--dt)}
+  .pbr b{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--dm);text-transform:uppercase;letter-spacing:1px;padding-top:3px}
+  .pbr .res{color:#fff;font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tags span{font-size:12.5px;color:var(--dt);background:var(--d3);border:1px solid var(--dl);border-radius:999px;padding:4px 11px}
+
+  .frame{background:var(--d2);border:1px solid var(--dl);border-radius:16px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.8);transition:transform .5s}
+  .frame:hover{transform:translateY(-6px)}
+  .frame-top{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--dl);font-size:12px;color:var(--dm)}
+  .frame-top i{width:9px;height:9px;border-radius:50%;background:#34343a}
+  .frame-top em{font-style:normal;margin-left:8px;font-family:var(--mono)}
+  .frame-body{padding:20px}
+  .demo-note{font-size:11px;color:#6e6e78;text-align:right;padding:0 14px 10px;font-family:var(--mono)}
+
+  .plan-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .plan-head b{font-size:15px}
+  .plan-head span{font-size:12px;color:var(--dm)}
+  .stages{display:flex;gap:6px;margin-bottom:16px}
+  .stages i{flex:1;height:6px;border-radius:3px;background:var(--dl);position:relative;overflow:hidden}
+  .stages i.done{background:#e4e4e7}
+  .stages i.now::after{content:"";position:absolute;inset:0;background:#e4e4e7;transform-origin:left;animation:fill 2.6s ease-in-out infinite}
+  @keyframes fill{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+  .task{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--dl);border-radius:10px;margin-bottom:8px;background:var(--d3);font-size:14px}
+  .task .box{width:18px;height:18px;border-radius:5px;border:1.5px solid #55555c;display:grid;place-items:center;font-size:11px;flex:none}
+  .task.ok .box{background:#e4e4e7;border-color:#e4e4e7;color:#000}
+  .task.ok .tx{color:var(--dm);text-decoration:line-through}
+  .task .due{margin-left:auto;font-size:11.5px;font-family:var(--mono);color:var(--dm)}
+  .auto-badge{margin-left:auto;font-size:10.5px;font-family:var(--mono);color:var(--ok);border:1px solid rgba(34,197,94,.35);border-radius:4px;padding:1px 6px}
+
+  .flowsvg{width:100%;height:auto;display:block}
+  .flowsvg .node rect{fill:var(--d3);stroke:var(--dl)}
+  .flowsvg .node text{fill:#e4e4e7;font:600 13px Inter,sans-serif}
+  .flowsvg .node .sub{fill:var(--dm);font:500 10.5px "JetBrains Mono",monospace}
+  .flowsvg path.wire{stroke:#3a3a41;stroke-width:1.5;fill:none}
+  .flowsvg path.live{stroke:#e4e4e7;stroke-width:1.5;fill:none;stroke-dasharray:6 10;animation:dash 1.4s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-32}}
+  .timer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--d3);border:1px solid var(--dl);font-size:13px;color:var(--dt)}
+  .timer b{font-family:var(--mono);color:#fff;font-size:15px}
+
+  .chat{display:flex;flex-direction:column;gap:10px;min-height:270px}
+  .msg{max-width:84%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.5;opacity:0;transform:translateY(8px);transition:all .5s}
+  .msg.show{opacity:1;transform:none}
+  .msg.u{align-self:flex-end;background:#e4e4e7;color:#000;border-bottom-right-radius:4px}
+  .msg.a{align-self:flex-start;background:var(--d3);border:1px solid var(--dl);color:var(--dt);border-bottom-left-radius:4px}
+  .msg.a small{display:block;margin-top:6px;font-family:var(--mono);font-size:10.5px;color:var(--dm)}
+  .typing{display:inline-flex;gap:4px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:var(--dm);animation:bounce 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes bounce{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+  .chat-input{margin-top:12px;display:flex;gap:8px;align-items:center;border:1px solid var(--dl);border-radius:10px;padding:10px 12px;font-size:13px;color:#6e6e78}
+  .chat-input span{margin-left:auto;font-family:var(--mono);font-size:11px;border:1px solid var(--dl);border-radius:5px;padding:2px 7px;color:var(--dm)}
+
+  .steps{display:grid;gap:9px}
+  .step{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;border:1px solid var(--dl);background:var(--d3);font-size:14px;color:var(--dm);transition:all .4s}
+  .step .n{width:24px;height:24px;border-radius:50%;border:1.5px solid #4a4a51;display:grid;place-items:center;font-size:11.5px;font-family:var(--mono);flex:none;transition:all .4s}
+  .step.on{color:#fff;border-color:#4a4a51}
+  .step.on .n{background:#e4e4e7;border-color:#e4e4e7;color:#000}
+  .step .st{margin-left:auto;font-family:var(--mono);font-size:11px}
+  .one-click{margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+  .one-click button{font:600 13.5px Inter,sans-serif;background:#e4e4e7;color:#000;border:0;border-radius:8px;padding:9px 16px}
+  .one-click span{font-size:12.5px;color:var(--dm)}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:56px}
+  .card{background:var(--d2);border:1px solid var(--dl);border-radius:16px;padding:28px;transition:border-color .3s,transform .3s}
+  .card:hover{border-color:#4a4a51;transform:translateY(-4px)}
+  .card .icon{width:40px;height:40px;border-radius:10px;background:var(--d3);border:1px solid var(--dl);display:grid;place-items:center;margin-bottom:18px}
+  .card .icon svg{width:20px;height:20px;stroke:#e4e4e7;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:20px;letter-spacing:-.4px;margin:0 0 10px}
+  .card p{margin:0 0 14px;color:var(--dt);font-size:15px}
+  .card .res{font-size:14px;color:#fff;font-weight:600;border-top:1px solid var(--dl);padding-top:14px;margin-bottom:14px}
+
+  .process{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+  .process::before{content:"";position:absolute;top:22px;left:22px;right:22px;height:1px;background:var(--line)}
+  .pstep{position:relative;padding-right:20px}
+  .pstep .dot{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:500;margin-bottom:18px;position:relative}
+  .pstep h3{font-size:17px;margin:0 0 6px}
+  .pstep p{margin:0;font-size:14.5px;color:var(--ink-2)}
+
+  .products{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+  .product{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:border-color .3s,box-shadow .3s,transform .3s}
+  .product:hover{border-color:var(--ink);box-shadow:0 24px 48px -28px rgba(0,0,0,.35);transform:translateY(-4px)}
+  .shot{aspect-ratio:16/10;overflow:hidden;background:var(--soft);border-bottom:1px solid var(--line);position:relative}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .product:hover .shot img{transform:scale(1.04)}
+  .shot.code-shot{background:var(--d1);display:flex;align-items:center;justify-content:center;padding:28px}
+  .shot.code-shot pre{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#d6d6dc}
+  .pbody{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+  .pbody h3{font-size:22px;margin:0 0 4px;letter-spacing:-.4px}
+  .stack{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 14px}
+  .pbody p{margin:0 0 14px;color:var(--ink-2);font-size:15px}
+  .pbody ul{margin:0 0 20px;padding-left:18px;color:var(--ink-2);font-size:14.5px}
+  .pbody li{margin-bottom:4px}
+  .more{margin-top:auto;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+  .more i{font-style:normal;transition:transform .25s}
+  .more:hover i{transform:translateX(4px)}
+
+  .exp{display:grid;grid-template-columns:300px 1fr;gap:56px}
+  .timeline{border-left:1px solid var(--line);padding-left:36px}
+  .job{position:relative;padding-bottom:52px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-43px;top:6px;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+  .job.now::before{background:var(--ink)}
+  .when{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .job h3{font-size:22px;margin:6px 0 2px;letter-spacing:-.4px}
+  .org{color:var(--ink-2);font-weight:500;margin:0 0 14px}
+  .job ul{margin:0;padding-left:18px;color:var(--ink-2)}
+  .job li{margin-bottom:7px}
+
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .skill{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:28px}
+  .skill h3{font-size:16px;margin:0 0 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:14px;color:var(--ink-2);transition:border-color .2s}
+  .chips span:hover{border-color:var(--ink)}
+  .certs{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .cert{border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;gap:16px;align-items:center}
+  .cert .seal{width:44px;height:44px;border-radius:12px;background:var(--ink);display:grid;place-items:center;flex:none}
+  .cert .seal svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .cert b{display:block;font-size:15.5px}
+  .cert span{color:var(--muted);font-size:13.5px}
+
+  .contact{background:var(--d1);color:#fff;text-align:center;padding:130px 0 110px;position:relative;overflow:hidden}
+  .contact h2{font-size:56px;letter-spacing:-2px}
+  .contact p{color:var(--dt);font-size:18px;margin:0 auto 38px;max-width:560px}
+  .contact .btn.primary{background:#fff;color:var(--ink);border-color:#fff}
+  .contact .btn.ghost{background:transparent;color:#fff;border-color:var(--dl)}
+  .contact .btn.ghost:hover{border-color:#fff}
+  .contact .btns{justify-content:center}
+  footer{background:var(--d1);color:var(--dm);font-size:13px;border-top:1px solid var(--dl)}
+  footer .wrap{display:flex;justify-content:space-between;padding:26px 28px}
+
+  @media (max-width:960px){
+    .hero{padding-top:120px}
+    .hero-inner,.feature,.exp{grid-template-columns:1fr}
+    .feature.flip .f-text{order:0}
+    .code-card{transform:none}
+    h1{font-size:42px;letter-spacing:-1.4px}
+    h2{font-size:34px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(3){padding-left:0;border-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .cards,.products,.skills,.certs{grid-template-columns:1fr}
+    .process{grid-template-columns:1fr;gap:28px}
+    .process::before{display:none}
+    .nav-links a:not(.nav-cta){display:none}
+    section{padding:80px 0}
+    .contact h2{font-size:38px}
+    pre.code{font-size:11px;min-height:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal,.msg{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div id="progress"></div>
 
-<header>
-  <h1>Burhan Ali Anwar</h1>
-  <p class="role">Salesforce Developer · Lahore, Pakistan</p>
-  <p class="intro">I build Salesforce solutions in Apex, LWC and Flows, connect Salesforce to the other tools a business runs on, and add AI where it saves people real time. Outside client work I build my own CRM and school management products.</p>
-  <p class="links">
-    <a href="https://www.linkedin.com/in/burhanalidev">LinkedIn</a>
-    <a href="https://github.com/burhanalianwar">GitHub</a>
-    <a href="mailto:burhanalianwar1@gmail.com">Email</a>
-  </p>
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mono-badge">BA</span>Burhan Ali Anwar</a>
+    <div class="nav-links">
+      <a href="#salesforce">Salesforce work</a>
+      <a href="#process">How I work</a>
+      <a href="#projects">Products</a>
+      <a href="#experience">Experience</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow reveal"><span class="pulse"></span>Salesforce Developer · Lahore, Pakistan</div>
+        <h1 class="reveal d1">I build Salesforce<br>that teams <span class="rotator" id="rot">actually use.</span></h1>
+        <p class="lead reveal d2">Apex, Lightning Web Components, Flows and CPQ, plus integrations and AI that work inside the org. I ship production Salesforce for teams in legal services, healthcare media and travel.</p>
+        <div class="btns reveal d3">
+          <a class="btn primary" href="#salesforce">See the case studies ↓</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/burhanalidev" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/burhanalianwar" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="code-card">
+          <div class="code-top"><i></i><i></i><i></i><span>LeadRouter.cls</span></div>
+          <pre class="code" id="typed"></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b data-count="140" data-suffix="+">140+</b><span>Apex classes written</span></div>
+      <div class="stat"><b data-count="30" data-prefix="~">~30</b><span>Lightning Web Components</span></div>
+      <div class="stat"><b data-count="40" data-prefix="~">~40</b><span>Flows built</span></div>
+      <div class="stat"><b data-count="43000">43,000</b><span>records migrated, zero duplicates</span></div>
+    </div>
+  </div>
 </header>
 
-<section>
-  <h2>Projects</h2>
-
-  <div class="project">
-    <img src="images/school-manager.jpg" alt="School Manager owner dashboard">
-    <h3>School Manager</h3>
-    <p class="tech">Laravel · Livewire · MySQL · Android</p>
-    <p>School management software for private schools in Pakistan, in English and Urdu. Admissions, fee vouchers, attendance, exams and report cards, payroll, and a parent portal with an Android app. Runs on ordinary shared hosting.</p>
-    <a href="https://github.com/burhanalianwar/school-manager">Screenshots and code samples →</a>
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Apex</span><span>Lightning Web Components</span><span>Flows</span><span>Salesforce CPQ</span><span>Platform Events</span><span>Custom Metadata</span><span>REST integrations</span><span>Claude API</span><span>Gemini API</span><span>Slack API</span><span>RingCentral</span><span>SendGrid</span><span>GitHub Actions</span><span>Python</span>
+    <span>Apex</span><span>Lightning Web Components</span><span>Flows</span><span>Salesforce CPQ</span><span>Platform Events</span><span>Custom Metadata</span><span>REST integrations</span><span>Claude API</span><span>Gemini API</span><span>Slack API</span><span>RingCentral</span><span>SendGrid</span><span>GitHub Actions</span><span>Python</span>
   </div>
-
-  <div class="project">
-    <img src="images/dental-clinic.jpg" alt="Dental clinic booking website">
-    <h3>Dental Clinic Platform</h3>
-    <p class="tech">Node.js · TypeScript · React · Google Calendar API</p>
-    <p>A booking website and CRM for a dental clinic. Patients book online in four steps, appointments live in Google Calendar, and the clinic runs contacts, deals, tasks and automated follow-ups from one admin panel. Tested with 500,000 contacts.</p>
-    <a href="https://github.com/burhanalianwar/dental-clinic-platform">Screenshots and code samples →</a>
-  </div>
-
-  <div class="project">
-    <img src="images/leadnest.jpg" alt="LeadNest unified inbox">
-    <h3>LeadNest</h3>
-    <p class="tech">WordPress plugin · PHP · React</p>
-    <p>A CRM for small online shops that sell through social media. Instagram, Messenger, WhatsApp and website chat in one inbox, a kanban pipeline, a form builder, tracked product links and an automation builder.</p>
-    <a href="https://github.com/burhanalianwar/leadnest">Screenshots and code samples →</a>
-  </div>
-
-  <div class="project">
-    <h3>SiteCRM</h3>
-    <p class="tech">PHP 8 · vanilla JavaScript · MySQL</p>
-    <p>A small self-hosted CRM with visitor tracking, a live chat widget and an email inbox, built to install on a $3/month shared host with no build step.</p>
-    <a href="https://github.com/burhanalianwar/sitecrm">Code samples →</a>
-  </div>
-</section>
-
-<section>
-  <h2>Experience</h2>
-  <div class="job">
-    <h3>Salesforce Developer</h3>
-    <p class="meta">UTECH HUB, Lahore · Jan 2026 – Present</p>
-    <ul class="work">
-      <li>Salesforce work for clients in legal services, healthcare media and travel: case management, lead routing, marketing attribution and CPQ.</li>
-      <li>An AI assistant inside Salesforce using Claude and Gemini that only works with records the user can already see.</li>
-      <li>Integrations with RingCentral, Slack, SendGrid, Authorize.net and Google Calendar, and a call-centre phone system migration.</li>
-    </ul>
-  </div>
-  <div class="job">
-    <h3>Head of IT Department &amp; Coordinator, Secondary Classes</h3>
-    <p class="meta">Moon Public Schools, Lahore · Jan 2020 – Dec 2025</p>
-    <ul class="work">
-      <li>Ran the school's IT and the technical side of school events, handled Board registrations and exam papers, and taught Computer Science and Mathematics to Classes 9 and 10.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="skills">
-  <h2>Skills</h2>
-  <p><strong>Salesforce:</strong> Apex, SOQL, Lightning Web Components, Flows, Salesforce CPQ, Platform Events</p>
-  <p><strong>Integrations &amp; AI:</strong> REST APIs, Claude and Gemini APIs, Slack, RingCentral, SendGrid</p>
-  <p><strong>Other:</strong> JavaScript, TypeScript, Python, PHP, Laravel, React, Node.js, MySQL, Git</p>
-</section>
-
-<footer>
-  <p>Get in touch: <a href="mailto:burhanalianwar1@gmail.com">burhanalianwar1@gmail.com</a> · <a href="https://www.linkedin.com/in/burhanalidev">LinkedIn</a></p>
-</footer>
-
 </div>
+
+<section class="dark" id="salesforce">
+  <div class="glow"></div>
+  <div class="wrap" style="position:relative">
+    <p class="kicker reveal">// salesforce work</p>
+    <h2 class="reveal">Selected client projects</h2>
+    <p class="intro reveal">Client names and data stay private, so each project is described by industry. The screens below are illustrations I made with sample data. Every project here runs in a production org.</p>
+
+    <div class="feature first">
+      <div class="f-text reveal">
+        <span class="industry">Legal services</span>
+        <h3>A case engine that tells staff what to do today</h3>
+        <div class="pbr">
+          <div><b>Problem</b><span>Staff tracked every case step by hand. Nobody had one clear list of what was due each day, and steps slipped.</span></div>
+          <div><b>Built</b><span>A rules-based engine that moves each case through its stages, closes finished steps automatically and feeds a daily planner. The rules live in Custom Metadata, so admins change them without a deployment.</span></div>
+          <div><b>Result</b><span class="res">Live in production, covered by 205 Apex tests.</span></div>
+        </div>
+        <div class="tags"><span>Apex</span><span>LWC</span><span>Custom Metadata</span><span>Flows</span></div>
+      </div>
+      <div class="reveal d1">
+        <div class="frame">
+          <div class="frame-top"><i></i><i></i><i></i><em>Daily planner</em></div>
+          <div class="frame-body">
+            <div class="plan-head"><b>Today · 4 tasks</b><span>Stage 3 of 5</span></div>
+            <div class="stages"><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i></div>
+            <div class="task ok"><span class="box">✓</span><span class="tx">Request records from provider</span><span class="due">done</span></div>
+            <div class="task ok"><span class="box">✓</span><span class="tx">Send status update to client</span><span class="auto-badge">auto-closed</span></div>
+            <div class="task"><span class="box"></span><span class="tx">Review documents received</span><span class="due">due 2:00 pm</span></div>
+            <div class="task"><span class="box"></span><span class="tx">Prepare next-stage checklist</span><span class="due">due today</span></div>
+          </div>
+          <div class="demo-note">illustration · sample data</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="f-text reveal">
+        <span class="industry">Legal services</span>
+        <h3>Speed-to-lead: from web form to a rep's phone in seconds</h3>
+        <div class="pbr">
+          <div><b>Problem</b><span>New leads waited too long for a first call, and the leads that wait are the ones you lose.</span></div>
+          <div><b>Built</b><span>Reps claim new leads, get an instant Slack alert, calls route to the right RingCentral queue, and follow-ups are scheduled automatically. Platform Events keep every screen in sync live.</span></div>
+          <div><b>Result</b><span class="res">Deployed with 292 passing tests.</span></div>
+        </div>
+        <div class="tags"><span>Apex</span><span>Platform Events</span><span>Slack API</span><span>RingCentral</span><span>LWC</span></div>
+      </div>
+      <div class="reveal d1">
+        <div class="frame">
+          <div class="frame-top"><i></i><i></i><i></i><em>Lead routing · architecture</em></div>
+          <div class="frame-body">
+            <svg class="flowsvg" viewBox="0 0 520 240" role="img" aria-label="Lead routing flow: new lead to router, Slack alert, call queue and follow-up">
+              <path class="wire" d="M120 60 H200"/><path class="live" d="M120 60 H200"/>
+              <path class="wire" d="M320 60 H400"/><path class="live" d="M320 60 H400"/>
+              <path class="wire" d="M260 85 V165"/><path class="live" d="M260 85 V165"/>
+              <path class="wire" d="M320 190 H400"/><path class="live" d="M320 190 H400"/>
+              <g class="node"><rect x="10" y="35" width="110" height="50" rx="10"/><text x="65" y="58" text-anchor="middle">New lead</text><text class="sub" x="65" y="74" text-anchor="middle">web form</text></g>
+              <g class="node"><rect x="200" y="35" width="120" height="50" rx="10"/><text x="260" y="58" text-anchor="middle">Router</text><text class="sub" x="260" y="74" text-anchor="middle">Apex</text></g>
+              <g class="node"><rect x="400" y="35" width="110" height="50" rx="10"/><text x="455" y="58" text-anchor="middle">Slack alert</text><text class="sub" x="455" y="74" text-anchor="middle">rep claims</text></g>
+              <g class="node"><rect x="200" y="165" width="120" height="50" rx="10"/><text x="260" y="188" text-anchor="middle">Call queue</text><text class="sub" x="260" y="204" text-anchor="middle">RingCentral</text></g>
+              <g class="node"><rect x="400" y="165" width="110" height="50" rx="10"/><text x="455" y="188" text-anchor="middle">Follow-up</text><text class="sub" x="455" y="204" text-anchor="middle">scheduled</text></g>
+            </svg>
+            <div class="timer"><span>Lead to first alert</span><b id="clock">00:03.8 ✓</b></div>
+          </div>
+          <div class="demo-note">illustration · simplified</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="f-text reveal">
+        <span class="industry">AI inside Salesforce</span>
+        <h3>An AI assistant that can't see more than you can</h3>
+        <div class="pbr">
+          <div><b>Problem</b><span>Staff wanted to ask questions and update records in plain language, without handing an AI more access than they have.</span></div>
+          <div><b>Built</b><span>A chat assistant on Claude and Gemini that reads and updates records only within the signed-in user's own permissions, with token limits and a full audit log of every action.</span></div>
+          <div><b>Result</b><span class="res">Permission-safe AI in the screens people already use.</span></div>
+        </div>
+        <div class="tags"><span>Apex</span><span>LWC</span><span>Claude API</span><span>Gemini API</span><span>Security</span></div>
+      </div>
+      <div class="reveal d1">
+        <div class="frame">
+          <div class="frame-top"><i></i><i></i><i></i><em>Assistant</em></div>
+          <div class="frame-body">
+            <div class="chat" id="chat">
+              <div class="msg u show">Which of my open matters have no activity this week?</div>
+              <div class="msg a show">You have 3: M-1042, M-1067 and M-1101. M-1042 has a task due tomorrow.<small>read · 3 records · your access only</small></div>
+              <div class="msg u show">Create a follow-up call for M-1042 on Friday.</div>
+              <div class="msg a show">Done. Call scheduled for Friday 11:00 am on M-1042.<small>write · 1 task · logged to audit trail</small></div>
+            </div>
+            <div class="chat-input">Ask about your records…<span>⏎</span></div>
+          </div>
+          <div class="demo-note">illustration · sample data</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="f-text reveal">
+        <span class="industry">Healthcare media · CPQ</span>
+        <h3>Deal cancellations: a long checklist, now one action</h3>
+        <div class="pbr">
+          <div><b>Problem</b><span>Cancelling a booked deal meant cloning it, building negative quote lines in CPQ, moving documents and closing it out, all by hand.</span></div>
+          <div><b>Built</b><span>A one-screen cancellation tool in LWC and Apex that does every step in order, plus a deal-desk approval process with metadata-driven notifications.</span></div>
+          <div><b>Result</b><span class="res">One action instead of a checklist, backed by 9 Flows.</span></div>
+        </div>
+        <div class="tags"><span>Salesforce CPQ</span><span>LWC</span><span>Apex</span><span>Flows</span><span>Approvals</span></div>
+      </div>
+      <div class="reveal d1">
+        <div class="frame">
+          <div class="frame-top"><i></i><i></i><i></i><em>Cancel booked deal</em></div>
+          <div class="frame-body">
+            <div class="steps" id="steps">
+              <div class="step on"><span class="n">1</span>Clone the booked opportunity<span class="st">done</span></div>
+              <div class="step on"><span class="n">2</span>Create negative CPQ quote lines<span class="st">done</span></div>
+              <div class="step on"><span class="n">3</span>Link contract documents<span class="st">done</span></div>
+              <div class="step on"><span class="n">4</span>Route to deal desk for approval<span class="st">done</span></div>
+              <div class="step on"><span class="n">5</span>Close and notify the team<span class="st">done</span></div>
+            </div>
+            <div class="one-click"><span>All steps in one action</span><button type="button" tabindex="-1">Cancel deal</button></div>
+          </div>
+          <div class="demo-note">illustration · simplified</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <span class="industry">Legal services</span>
+        <h3>Marketing attribution</h3>
+        <p>Multi-touch attribution from Google and Meta click IDs with four attribution models, plus ad-spend reporting, so the business sees which ads actually produce signed clients.</p>
+        <div class="res">Cost per signed client is now a standard report.</div>
+        <div class="tags"><span>Apex</span><span>Reports</span><span>Google Ads</span><span>Meta</span></div>
+      </div>
+      <div class="card reveal d1">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <span class="industry">Product · AppExchange</span>
+        <h3>Bulk email app</h3>
+        <p>An AppExchange-ready app that sends beyond Salesforce's daily email limit through SendGrid, with open and click tracking and one-click unsubscribe.</p>
+        <div class="res">403 of 403 tests passing.</div>
+        <div class="tags"><span>Apex</span><span>LWC</span><span>SendGrid</span><span>Managed package</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 14l3 3-3 3"/></svg></div>
+        <span class="industry">Travel</span>
+        <h3>Call-centre phone system migration</h3>
+        <p>Merged two phone integrations into one, moved the call history across, and set up a least-privilege integration user for the booking engine.</p>
+        <div class="res">43,000 call records moved with zero duplicates.</div>
+        <div class="tags"><span>CTI</span><span>Data migration</span><span>Security</span></div>
+      </div>
+      <div class="card reveal d1">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.3 7l7.4 4M8.3 17l7.4-4"/></svg></div>
+        <span class="industry">DevOps &amp; automation</span>
+        <h3>Ops bots and safer releases</h3>
+        <p>A Python Slack assistant that turns requests into tickets and Git branches, an AI code-review step in GitHub Actions, and a Global Scheduler that replaced dozens of Scheduled Apex jobs with one dispatcher.</p>
+        <div class="res">Every release: check-only validation and a rollback plan.</div>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>GitHub Actions</span><span>Salesforce CLI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <p class="kicker reveal">// how I work</p>
+    <h2 class="reveal">From request to production, safely</h2>
+    <p class="intro reveal">The same process on every ticket, whether it's a small field change or a new integration.</p>
+    <div class="process">
+      <div class="pstep reveal"><div class="dot">01</div><h3>Understand</h3><p>Talk to the people who'll use it. Write down what "done" looks like.</p></div>
+      <div class="pstep reveal d1"><div class="dot">02</div><h3>Design</h3><p>Pick the simplest tool that works: configuration, Flow or Apex.</p></div>
+      <div class="pstep reveal d2"><div class="dot">03</div><h3>Build &amp; test</h3><p>Tests that prove behaviour, including permission tests run as real users.</p></div>
+      <div class="pstep reveal d3"><div class="dot">04</div><h3>Validate</h3><p>Check-only deploy against production before anything goes live.</p></div>
+      <div class="pstep reveal d3"><div class="dot">05</div><h3>Release</h3><p>Deploy notes, post-deploy steps and a rollback plan for every file.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <p class="kicker reveal">// own products</p>
+    <h2 class="reveal">Things I build outside client work</h2>
+    <p class="intro reveal">Full applications I designed and built end to end. Each repository has screenshots and selected code.</p>
+
+    <div class="products">
+      <article class="product reveal">
+        <div class="shot"><img src="images/school-manager.jpg" alt="School Manager dashboard" loading="lazy"></div>
+        <div class="pbody">
+          <h3>School Manager</h3>
+          <p class="stack">Laravel · Livewire · MySQL · Android</p>
+          <p>School management for private schools in Pakistan, in English and Urdu.</p>
+          <ul><li>Admissions, fee vouchers and bank reconciliation</li><li>Attendance, exams, report cards and payroll</li><li>Parent portal and Android app</li></ul>
+          <a class="more" href="https://github.com/burhanalianwar/school-manager" target="_blank" rel="noopener">View on GitHub <i>→</i></a>
+        </div>
+      </article>
+      <article class="product reveal d1">
+        <div class="shot"><img src="images/dental-clinic.jpg" alt="Dental clinic booking website" loading="lazy"></div>
+        <div class="pbody">
+          <h3>Dental Clinic Platform</h3>
+          <p class="stack">Node.js · TypeScript · React · Google Calendar API</p>
+          <p>Online booking on Google Calendar with a full CRM behind it.</p>
+          <ul><li>Live availability synced with the clinic calendar</li><li>CRM, pipelines and an automation builder</li><li>Tuned to stay fast with 500,000 contacts</li></ul>
+          <a class="more" href="https://github.com/burhanalianwar/dental-clinic-platform" target="_blank" rel="noopener">View on GitHub <i>→</i></a>
+        </div>
+      </article>
+      <article class="product reveal">
+        <div class="shot"><img src="images/leadnest.jpg" alt="LeadNest unified inbox" loading="lazy"></div>
+        <div class="pbody">
+          <h3>LeadNest</h3>
+          <p class="stack">WordPress plugin · PHP · React</p>
+          <p>A CRM for shops that sell on social media.</p>
+          <ul><li>Instagram, Messenger, WhatsApp and web chat in one inbox</li><li>Kanban pipelines and contact history</li><li>Visual automation builder</li></ul>
+          <a class="more" href="https://github.com/burhanalianwar/leadnest" target="_blank" rel="noopener">View on GitHub <i>→</i></a>
+        </div>
+      </article>
+      <article class="product reveal d1">
+        <div class="shot code-shot"><pre><span class="k">interface</span> ChannelDriver {
+  <span class="k">public function</span> send(Message $m): Result;
+  <span class="k">public function</span> receive(<span class="k">array</span> $p): Inbound;
+}
+<span class="c">// web chat, email, WhatsApp…</span>
+<span class="c">// one small driver per channel</span></pre></div>
+        <div class="pbody">
+          <h3>SiteCRM</h3>
+          <p class="stack">PHP 8 · vanilla JavaScript · MySQL</p>
+          <p>A small self-hosted CRM for businesses on a budget.</p>
+          <ul><li>Visitor tracking and live chat</li><li>Shared email inbox</li><li>Installs on low-cost shared hosting</li></ul>
+          <a class="more" href="https://github.com/burhanalianwar/sitecrm" target="_blank" rel="noopener">View on GitHub <i>→</i></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap exp">
+    <div>
+      <p class="kicker reveal">// experience</p>
+      <h2 class="reveal">Where I've worked</h2>
+      <p class="reveal" style="color:var(--ink-2)">Six years running a school's IT taught me to explain technical things simply and to keep systems working that people depend on every day.</p>
+    </div>
+    <div class="timeline">
+      <div class="job now reveal">
+        <div class="when">Jan 2026 – Present</div>
+        <h3>Salesforce Developer</h3>
+        <p class="org">UTECH HUB, Lahore · Full-time</p>
+        <ul>
+          <li>Salesforce development for clients in legal services, healthcare media and travel.</li>
+          <li>Apex, LWC, Flows, Salesforce CPQ, integrations and AI assistants.</li>
+          <li>Tested code and checked, reversible deployments on every release.</li>
+        </ul>
+      </div>
+      <div class="job reveal d1">
+        <div class="when">Jan 2020 – Dec 2025</div>
+        <h3>Head of IT Department &amp; Coordinator, Secondary Classes</h3>
+        <p class="org">Moon Public Schools, Lahore</p>
+        <ul>
+          <li>Ran the school's IT and the technical side of every school event.</li>
+          <li>Handled Board registrations and admissions, and prepared and printed exam papers.</li>
+          <li>Taught Computer Science and Mathematics to Classes 9 and 10.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal">// skills</p>
+    <h2 class="reveal">What I work with</h2>
+    <div class="skills" style="margin-top:44px">
+      <div class="skill reveal"><h3>Salesforce</h3><div class="chips"><span>Apex</span><span>SOQL</span><span>LWC</span><span>Flows</span><span>Salesforce CPQ</span><span>Platform Events</span><span>Custom Metadata</span><span>Permission Sets</span><span>Salesforce CLI</span></div></div>
+      <div class="skill reveal d1"><h3>Integrations &amp; AI</h3><div class="chips"><span>REST APIs</span><span>Claude API</span><span>Gemini API</span><span>Slack API</span><span>RingCentral</span><span>SendGrid</span><span>Google APIs</span></div></div>
+      <div class="skill reveal d2"><h3>Also</h3><div class="chips"><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>PHP</span><span>Laravel</span><span>React</span><span>Node.js</span><span>MySQL</span><span>Git</span></div></div>
+    </div>
+    <div class="certs">
+      <div class="cert reveal"><div class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></div><div><b>Claude Code in Action</b><span>Anthropic Academy · Nov 2026</span></div></div>
+      <div class="cert reveal d1"><div class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></div><div><b>Claude Code 101</b><span>Anthropic Academy · Oct 2026</span></div></div>
+      <div class="cert reveal d2"><div class="seal"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><div><b>BS Computer Science</b><span>Virtual University of Pakistan · 2025</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="glow" style="left:50%;top:-300px;transform:translateX(-50%)"></div>
+  <div class="wrap" style="position:relative">
+    <p class="kicker reveal" style="color:var(--dm)">// contact</p>
+    <h2 class="reveal">Have a Salesforce problem<br>worth solving?</h2>
+    <p class="reveal">Tell me what your team is stuck on. Email is the fastest way to reach me.</p>
+    <div class="btns reveal">
+      <a class="btn primary" href="mailto:burhanalianwar1@gmail.com">burhanalianwar1@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/burhanalidev" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/burhanalianwar" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Burhan Ali Anwar</span><span>Lahore, Pakistan</span></div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+
+  var nav=document.getElementById('nav'), bar=document.getElementById('progress');
+  function onScroll(){
+    var y=window.scrollY, h=document.documentElement.scrollHeight-innerHeight;
+    nav.classList.toggle('scrolled', y>10);
+    bar.style.width=(h>0? y/h*100:0)+'%';
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  function fmt(n){return n.toLocaleString('en-US');}
+  if(!reduce){
+    var co=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting) return; co.unobserve(e.target);
+      var el=e.target, to=+el.dataset.count, pre=el.dataset.prefix||'', suf=el.dataset.suffix||'', t0=performance.now(), dur=1600;
+      (function step(t){var p=Math.min((t-t0)/dur,1), v=Math.round(to*(1-Math.pow(1-p,3)));
+        el.textContent=pre+fmt(v)+suf; if(p<1) requestAnimationFrame(step);})(t0);
+    });},{threshold:.5});
+    document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=(el.dataset.prefix||'')+'0'+(el.dataset.suffix||'');co.observe(el);});
+  }
+
+  var words=['actually use.','can trust.','admins can change.','scales.'], rot=document.getElementById('rot'), wi=0;
+  if(!reduce){
+    setInterval(function(){
+      var cur=rot.textContent, next=words[(wi=(wi+1)%words.length)], i=cur.length;
+      var del=setInterval(function(){
+        rot.textContent=cur.slice(0,--i);
+        if(i<=0){clearInterval(del); var j=0; var add=setInterval(function(){rot.textContent=next.slice(0,++j); if(j>=next.length) clearInterval(add);},55);}
+      },30);
+    },3800);
+  }
+
+  var code=[
+    '<span class="k">public with sharing class</span> LeadRouter {',
+    '',
+    '  <span class="c">// send each new lead to the right queue</span>',
+    '  <span class="k">public static void</span> route(List&lt;Lead&gt; leads) {',
+    '    Map&lt;String, Id&gt; queues = RoutingRules.load();',
+    '    <span class="k">for</span> (Lead l : leads) {',
+    '      l.OwnerId = queues.get(l.Practice_Area__c);',
+    '    }',
+    '    EventBus.publish(<span class="k">new</span> Lead_Assigned__e(',
+    '      Count__c = leads.size()',
+    '    ));',
+    '    <span class="c">// then: Slack alert + call queue</span>',
+    '  }',
+    '}'
+  ];
+  var pre=document.getElementById('typed');
+  if(reduce){pre.innerHTML=code.join('\n');}
+  else{
+    var line=0;
+    (function nextLine(){
+      if(line>=code.length){setTimeout(function(){pre.innerHTML='';line=0;nextLine();},5000);return;}
+      pre.innerHTML+=(line?'\n':'')+code[line++]; setTimeout(nextLine,170);
+    })();
+  }
+
+  var clock=document.getElementById('clock');
+  if(!reduce){
+    var st=performance.now();
+    setInterval(function(){
+      var s=((performance.now()-st)/1000)%5.5;
+      clock.textContent = s>3.8 ? '00:03.8 ✓' : '00:0'+s.toFixed(1);
+    },100);
+  }
+
+  var chat=document.getElementById('chat'), msgs=chat.querySelectorAll('.msg');
+  var final=msgs[3].innerHTML;
+  function runChat(){
+    msgs.forEach(function(m){m.classList.remove('show');});
+    msgs[3].innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+    msgs.forEach(function(m,i){setTimeout(function(){m.classList.add('show');},400+i*1100);});
+    setTimeout(function(){msgs[3].innerHTML=final;},400+3*1100+1400);
+  }
+  if(!reduce){
+    var cio=new IntersectionObserver(function(es){if(es[0].isIntersecting){runChat();setInterval(runChat,11000);cio.disconnect();}},{threshold:.4});
+    cio.observe(chat);
+  }
+
+  var steps=document.querySelectorAll('#steps .step');
+  function runSteps(){
+    steps.forEach(function(s){s.classList.remove('on');s.querySelector('.st').textContent='';});
+    steps.forEach(function(s,i){setTimeout(function(){s.classList.add('on');s.querySelector('.st').textContent='done';},500+i*650);});
+  }
+  if(!reduce){
+    var sio=new IntersectionObserver(function(es){if(es[0].isIntersecting){runSteps();setInterval(runSteps,6500);sio.disconnect();}},{threshold:.4});
+    sio.observe(document.getElementById('steps'));
+  }
+})();
+</script>
 </body>
 </html>
